@@ -122,6 +122,21 @@
     justify-content: flex-start;
     align-items: center;
     gap: 15px;
+    position: relative;
+}
+
+/* --- In-Game Left Side Logo (4:5 Ratio) --- */
+.game-left-logo {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 180px;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.4));
+    z-index: 5;
 }
 
 .game-header {
@@ -135,7 +150,7 @@
 }
 
 .header-box {
-    background: linear-gradient(135deg, #1a0b2e, parsing);
+    background: linear-gradient(135deg, #1a0b2e, #05040a);
     border: 3px solid var(--neon-cyan);
     border-radius: 25px;
     padding: 8px 45px;

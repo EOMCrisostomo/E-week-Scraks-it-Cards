@@ -22,6 +22,7 @@ const actionBtn = document.getElementById('action-btn');
 const upgradeBtn = document.getElementById('upgrade-btn');
 const upgradeBtnText = document.getElementById('upgrade-btn-text');
 const cardGrid = document.getElementById('card-grid');
+const gameLeftLogo = document.querySelector('.game-left-logo');
 
 // --- Navigation & Action Event Listeners ---
 mainMenu.addEventListener('click', () => {

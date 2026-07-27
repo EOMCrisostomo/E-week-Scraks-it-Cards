@@ -9,36 +9,19 @@ function setupSmoothScratch(canvas) {
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
 
-    // EXACT ORIGINAL BASE: Solid pink fill rect across the canvas
-    ctx.fillStyle = '#ff007f';
+    // Dynamic Tier Color Mapping
+    let circleColor = '#f4a000'; // Tier 1: Golden Yellow (Base Game)
+    if (typeof currentLevelTier !== 'undefined') {
+        if (currentLevelTier === 2) {
+            circleColor = '#00f5ff'; // Tier 2: Cyan / Aqua (1st Upgrade)
+        } else if (currentLevelTier >= 3) {
+            circleColor = '#b300ff'; // Tier 3: Purple / Violet (2nd Upgrade)
+        }
+    }
+
+    // Solid tier color fill for the scratch circle
+    ctx.fillStyle = circleColor;
     ctx.fillRect(0, 0, rect.width, rect.height);
-
-    // NEW DESIGN ONLY: Centered high-contrast vinyl record graphic
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const maxRadius = Math.min(rect.width, rect.height) / 2;
-
-    // 1. Dark Record Body
-    ctx.fillStyle = '#0d0618';
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, maxRadius * 0.90, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 2. Decorative Record Grooves
-    ctx.strokeStyle = '#ff007f';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, maxRadius * 0.70, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, maxRadius * 0.55, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // 3. Spindle Center Hole (Your matching cyan highlight accent)
-    ctx.fillStyle = '#00f3ff';
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, maxRadius * 0.20, 0, Math.PI * 2);
-    ctx.fill();
 
     // ==========================================
     // UNTOUCHED ORIGINAL SCRATCHING MECHANICS

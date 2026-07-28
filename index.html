@@ -38,11 +38,28 @@
             <img src="assets/images/logo.png" alt="Logo" class="menu-left-logo">
             <div class="game-header">
                 <div class="header-box">
-                    <span class="header-label">PICK A CARD</span>
+                    <span class="header-label" id="header-label-text">CHOOSE YOUR TIER</span>
                 </div>
             </div>
 
-            <div id="card-grid" class="card-grid"></div>
+            <!-- Tier Upgrade Prompt (shown BEFORE card selection) -->
+            <div id="tier-select-panel" class="tier-select-panel">
+                <p id="tier-select-text" class="tier-select-text">CURRENT TIER: 1</p>
+                <p class="tier-select-subtext">Upgrade your tier now to boost your win odds before picking a card!</p>
+                <p class="tier-select-subtext">Tier 1 - Free | Tier 2 - Php10.00 | Tier 3 - Php15.00</p>
+                <div class="modal-action-row">
+                    <button id="upgrade-btn" class="arcade-btn-push variant-upgrade">
+                        <span class="btn-edge"></span>
+                        <span class="btn-surface" id="upgrade-btn-text">UPGRADE</span>
+                    </button>
+                    <button id="proceed-btn" class="arcade-btn-push variant-accept">
+                        <span class="btn-edge"></span>
+                        <span class="btn-surface">PICK A CARD</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="card-grid" class="card-grid hidden"></div>
         <div id="scratch-modal" class="panel hidden">
             <div class="modal-card-wrapper">
                 <div class="modal-card-inner" id="modal-card-inner">
@@ -59,11 +76,6 @@
                         <p id="result-description" class="reward-text-details">Reward description text.</p>
 
                         <div class="modal-action-row">
-                            <!-- Refactored options to strictly match requested naming variations -->
-                            <button id="upgrade-btn" class="arcade-btn-push variant-upgrade">
-                                <span class="btn-edge"></span>
-                                <span class="btn-surface" id="upgrade-btn-text">UPGRADE</span>
-                            </button>
                             <button id="action-btn" class="arcade-btn-push variant-accept">
                                 <span class="btn-edge"></span>
                                 <span class="btn-surface">REDEEM REWARDS</span>

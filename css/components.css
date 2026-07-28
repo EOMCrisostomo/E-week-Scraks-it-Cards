@@ -64,9 +64,10 @@
 
     position: relative;
 
-    width: min(900px, 94vw);
-
-    height: min(580px, 78vh);
+    width: min(900px, 96vw);
+    aspect-ratio: 3 / 2;
+    max-height: 85vh;
+    height: auto;
 
     perspective: 1000px;
 
@@ -168,9 +169,9 @@
 
 .spot-wrapper {
 
-    width: min(230px, 29vw);
-
-    height: min(230px, 29vw);
+    width: clamp(72px, 16vw, 230px);
+    aspect-ratio: 1;
+    height: auto;
 
     max-height: 36vh;
 
@@ -280,7 +281,7 @@ canvas.scratch-canvas {
 
     border-radius: 20px;
 
-    font-size: 1.4rem;
+    font-size: clamp(.85rem, 2vw, 1.4rem);
 
     font-family: 'Righteous', sans-serif;
 
@@ -430,7 +431,7 @@ canvas.scratch-canvas {
 
 #result-title {
 
-    font-size: 3.8rem;
+    font-size: clamp(1.5rem, 5vw, 3.8rem);
 
     font-family: 'Bungee', cursive;
 
@@ -454,7 +455,7 @@ canvas.scratch-canvas {
 
     font-family: 'Righteous', sans-serif;
 
-    font-size: 1.4rem;
+    font-size: clamp(.85rem, 2vw, 1.4rem);
 
     letter-spacing: 1px;
 
@@ -468,13 +469,15 @@ canvas.scratch-canvas {
 
 .modal-action-row {
 
-    display: flex;
+    width:100%;
 
-    gap: 15px;
+    display:flex;
 
-    width: 100%;
+    justify-content:center;
 
-    justify-content: center;
+    gap:20px;
+
+    flex-wrap:wrap;
 
 }
 
@@ -510,4 +513,214 @@ canvas.scratch-canvas {
 
     color: var(--light-color);
 
+}
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+
+/* Large Tablets (Landscape iPad) */
+@media (max-width: 1200px) {
+
+    .modal-card-wrapper {
+        width: 95vw;
+        height: min(520px, 80vh);
+    }
+
+    .spot-wrapper {
+        width: min(180px, 26vw);
+        height: min(180px, 26vw);
+    }
+
+    #result-title {
+        font-size: 3rem;
+    }
+
+}
+
+/* Tablets (Portrait iPad) */
+@media (max-width: 992px) {
+
+    .modal-card-wrapper {
+        width: 96vw;
+        height: min(500px, 78vh);
+    }
+
+    .modal-card-front {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .spot-wrapper {
+        width: min(150px, 25vw);
+        height: min(150px, 25vw);
+        border-width: 4px;
+    }
+
+    .btn-surface {
+        font-size: 1.15rem;
+    }
+
+    .arcade-btn-push {
+        height: 64px;
+    }
+
+    #result-title {
+        font-size: 2.6rem;
+    }
+
+    .reward-text-details {
+        font-size: 1.2rem;
+    }
+
+}
+
+/* Mobile Landscape + Small Tablets */
+@media (max-width: 768px) {
+
+    .modal-card-wrapper {
+        width: 98vw;
+        height: auto;
+        aspect-ratio: 3 / 2;
+    }
+
+    .modal-card-face {
+        border-radius: 22px;
+    }
+
+    .modal-card-front {
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .spot-wrapper {
+        width: min(115px, 28vw);
+        height: min(115px, 28vw);
+        border-width: 3px;
+    }
+
+    .result-box {
+        padding: 24px 18px;
+        border-width: 4px;
+        border-radius: 20px;
+    }
+
+    #result-title {
+        font-size: 2rem;
+        -webkit-text-stroke: 1px #000;
+    }
+
+    .reward-text-details {
+        font-size: 1rem;
+    }
+
+    .modal-action-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .arcade-btn-push {
+        height: 58px;
+    }
+
+    .btn-surface {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+}
+
+/* Phones */
+@media (max-width: 576px) {
+
+    .modal-card-wrapper {
+        width: 98vw;
+        aspect-ratio: 3 / 2;
+    }
+
+    .modal-card-front {
+        padding: 8px;
+        gap: 4px;
+    }
+
+    .spot-wrapper {
+        width: min(90px, 26vw);
+        height: min(90px, 26vw);
+        border-width: 2px;
+    }
+
+    #result-title {
+        font-size: 1.7rem;
+    }
+
+    .reward-text-details {
+        font-size: 0.9rem;
+    }
+
+    .result-box {
+        width: 95%;
+        padding: 18px 15px;
+        gap: 15px;
+    }
+
+    .arcade-btn-push {
+        height: 52px;
+    }
+
+    .btn-surface {
+        font-size: 0.9rem;
+        border-width: 3px;
+    }
+
+}
+
+/* Very Small Phones */
+@media (max-width: 400px) {
+
+    .modal-card-front {
+        padding: 6px;
+        gap: 3px;
+    }
+
+    .spot-wrapper {
+        width: 72px;
+        height: 72px;
+    }
+
+    #result-title {
+        font-size: 1.4rem;
+    }
+
+    .reward-text-details {
+        font-size: 0.8rem;
+    }
+
+    .arcade-btn-push {
+        height: 46px;
+    }
+
+    .btn-surface {
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+}
+.odds-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .odds-toggle {
+        display: flex;
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 1300;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg,#00f3ff,#ff007f);
+        color: white;
+        font-family: 'Righteous', sans-serif;
+        cursor: pointer;
+    }
 }

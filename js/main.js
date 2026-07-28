@@ -258,7 +258,7 @@ function evaluateAndPromptResult() {
             resultTitle.innerText = "RAKSIE WIN!";
             resultDescription.innerText = "You found 3 Smiling RAKSIE! Reward: You are granted One (1) Extra Life and an official Musikalista Sticker Pack!";
         } else if (cardData.type === 'win-rakxiii') {
-            resultTitle.innerText = "RAKXIII WIN!";
+            resultTitle.innerText = "RAXIII WIN!";
             resultDescription.innerText = "Ultimate Prize! Reward: You are granted One (1) Extra Life and an official Musikalista Sticker Pack + Custom Merch Pin!";
         }
         playSound('win');
@@ -311,3 +311,18 @@ function switchPanels(outgoing, incoming) {
         incoming.classList.add('active');
     }
 }
+const oddsButton = document.getElementById("odds-toggle");
+
+oddsButton.addEventListener("click", () => {
+
+    const infoBox = document.getElementById("tier-info-box");
+
+    if (!infoBox) return;
+
+    if (window.innerWidth <= 768) {
+
+        infoBox.classList.toggle("show");
+
+    }
+
+});

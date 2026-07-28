@@ -11,6 +11,10 @@ let playerExtraLives = 0;
 // --- DOM References ---
 const mainMenu = document.getElementById('main-menu');
 const gameScreen = document.getElementById('game-screen');
+const headerLabelText = document.getElementById('header-label-text');
+const tierSelectPanel = document.getElementById('tier-select-panel');
+const tierSelectText = document.getElementById('tier-select-text');
+const proceedBtn = document.getElementById('proceed-btn');
 const scratchModal = document.getElementById('scratch-modal');
 const modalCardInner = document.getElementById('modal-card-inner');
 const modalSpotsContainer = document.getElementById('modal-spots-container');
@@ -26,6 +30,11 @@ const cardGrid = document.getElementById('card-grid');
 // --- Navigation & Action Event Listeners ---
 mainMenu.addEventListener('click', () => {
     playSound('click');
+    showTierSelect();
+});
+
+proceedBtn.addEventListener('click', () => {
+    playSound('click');
     startGameLoop();
 });
 
@@ -39,9 +48,31 @@ upgradeBtn.addEventListener('click', () => {
     processUpgradePath();
 });
 
+// --- Show Upgrade Prompt Before Card Selection ---
+function showTierSelect() {
+    switchPanels(mainMenu, gameScreen);
+    headerLabelText.innerText = "CHOOSE YOUR TIER";
+    cardGrid.classList.add('hidden');
+    tierSelectPanel.classList.remove('hidden');
+    updateTierSelectUI();
+}
+
+// --- Refresh Tier-Select Panel Display ---
+function updateTierSelectUI() {
+    tierSelectText.innerText = `CURRENT TIER: ${currentLevelTier}`;
+    if (currentLevelTier >= 3) {
+        upgradeBtn.classList.add('hidden');
+    } else {
+        upgradeBtn.classList.remove('hidden');
+        upgradeBtnText.innerText = "UPGRADE";
+    }
+}
+
 // --- Initialize Game Board ---
 function startGameLoop() {
-    switchPanels(mainMenu, gameScreen);
+    headerLabelText.innerText = "PICK A CARD";
+    tierSelectPanel.classList.add('hidden');
+    cardGrid.classList.remove('hidden');
     cardGrid.innerHTML = "";
     cardDataStore = [];
     // Build 9 Interactive Blank Landscape Cards
@@ -184,13 +215,6 @@ function evaluateAndPromptResult() {
     const cardData = cardDataStore[activeCardIndex];
     const actionBtnSurface = actionBtn.querySelector('.btn-surface');
 
-    if (currentLevelTier >= 3) {
-        upgradeBtn.classList.add('hidden');
-    } else {
-        upgradeBtn.classList.remove('hidden');
-        upgradeBtnText.innerText = "UPGRADE"; 
-    }
-
     if (cardData.isWin) {
         resultBox.classList.remove('defeat-style-box');
         if (actionBtnSurface) actionBtnSurface.innerText = "REDEEM REWARDS";
@@ -208,7 +232,7 @@ function evaluateAndPromptResult() {
     } else {
         resultBox.classList.add('defeat-style-box');
         resultTitle.innerText = "NO MATCH";
-        resultDescription.innerText = "Better luck next time! Try upgrading your card tier to boost prize probabilities.";
+        resultDescription.innerText = "Better luck next time! Thank you for Playing!";
         if (actionBtnSurface) actionBtnSurface.innerText = "MAIN MENU";
         playSound('lose');
     }
@@ -229,9 +253,7 @@ function processClaimAndReset() {
 function processUpgradePath() {
     if (currentLevelTier < 3) {
         currentLevelTier++;
-        resultOverlay.classList.add('hidden');
-        scratchModal.classList.add('hidden');
-        startGameLoop();
+        updateTierSelectUI();
     }
 }
 
@@ -239,6 +261,7 @@ function processUpgradePath() {
 function returnToMainMenu() {
     resultOverlay.classList.add('hidden');
     scratchModal.classList.add('hidden');
+    tierSelectPanel.classList.add('hidden');
     gameScreen.classList.add('hidden');
     switchPanels(null, mainMenu);
 }

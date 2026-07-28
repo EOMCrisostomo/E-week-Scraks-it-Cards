@@ -135,7 +135,7 @@ function rollCardPatternOutcome(tier) {
         'assets/images/RAKS SAD.png',
         'assets/images/raksie sad.png',
         'assets/images/raksie seryos.png',
-        'assets/images/raksie topak.png',
+        'assets/images/raksie Topak.png',
         'assets/images/RAKXIII topak.png',
         'assets/images/RAKXIII sad.png',
         'assets/images/RAKXIII pout.png'

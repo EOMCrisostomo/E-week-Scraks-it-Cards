@@ -131,10 +131,10 @@ function rollCardPatternOutcome(tier) {
 
     // Decoy icons - can appear on any card (win or lose), but NEVER count toward a win
     const decoyImagesPool = [
-        'assets/images/raks 2.png',
+        'assets/images/raks 2.PNG',
         'assets/images/RAKS SAD.png',
         'assets/images/raksie sad.png',
-        'assets/images/raksie seryos.png',
+        'assets/images/raksie seryos.PNG',
         'assets/images/raksie Topak.png',
         'assets/images/RAKXIII topak.png',
         'assets/images/RAKXIII sad.png',

@@ -17,10 +17,10 @@
 /* --- Left Middle Logo (4:5 Ratio) --- */
 .menu-left-logo {
     position: absolute;
-    left: 40px;
+    left: 0px;
     top: 50%;
     transform: translateY(-50%);
-    width: 180px;
+    width: 380px;
     aspect-ratio: 4 / 5;
     object-fit: contain;
     pointer-events: none;

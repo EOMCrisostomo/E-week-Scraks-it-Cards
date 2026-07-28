@@ -55,6 +55,7 @@ function showTierSelect() {
     cardGrid.classList.add('hidden');
     tierSelectPanel.classList.remove('hidden');
     updateTierSelectUI();
+    renderTierInfoBox();
 }
 
 // --- Refresh Tier-Select Panel Display ---
@@ -66,6 +67,43 @@ function updateTierSelectUI() {
         upgradeBtn.classList.remove('hidden');
         upgradeBtnText.innerText = "UPGRADE";
     }
+    renderTierInfoBox();
+}
+
+// --- Tier Odds & Pricing Reference Data ---
+// winPct/losePct are derived directly from rollCardPatternOutcome()'s
+// loseThreshold values (65, 45, 25) — keep this in sync if those change.
+const TIER_INFO = [
+    { tier: 1, price: 'FREE',   winPct: 35, losePct: 65, prize: 'Extra Life' },
+    { tier: 2, price: '\u20b110.00', winPct: 55, losePct: 45, prize: 'Sticker Pack' },
+    { tier: 3, price: '\u20b115.00', winPct: 75, losePct: 25, prize: 'Sticker Pack + Pin' }
+];
+
+// --- Build/Update the Tier Odds Info Box on the Tier Select Screen ---
+// Styling for #tier-info-box lives in panels.css, alongside .tier-select-panel.
+function renderTierInfoBox() {
+    let infoBox = document.getElementById('tier-info-box');
+    if (!infoBox) {
+        infoBox = document.createElement('div');
+        infoBox.id = 'tier-info-box';
+        document.body.appendChild(infoBox);
+    }
+
+    // Hide it whenever the tier-select panel itself is hidden
+    infoBox.style.display = tierSelectPanel.classList.contains('hidden') ? 'none' : 'block';
+
+    infoBox.innerHTML = `
+        <div id="tier-info-title">TIER ODDS</div>
+        <div id="tier-info-tiers">
+            ${TIER_INFO.map(info => `
+                <div class="tier-info-item${info.tier === currentLevelTier ? ' active-tier' : ''}">
+                    <div class="tier-info-name">TIER ${info.tier} &mdash; ${info.price}</div>
+                    <div>Win: ${info.winPct}% &nbsp;|&nbsp; Lose: ${info.losePct}%</div>
+                    <div class="tier-info-reward">Reward: ${info.prize}</div>
+                </div>
+            `).join('')}
+        </div>
+    `;
 }
 
 // --- Initialize Game Board ---
@@ -89,76 +127,66 @@ function startGameLoop() {
 // --- Dynamic Odds System Generator Engine ---
 function rollCardPatternOutcome(tier) {
     const roll = Math.random() * 100;
-    let type = 'lose'; 
     let spotImages = [];
-    const imagesPool = ['assets/images/RAKS.png', 'assets/images/RAKSIE.png', 'assets/images/RAKXIII.png'];
+
+    // Decoy icons - can appear on any card (win or lose), but NEVER count toward a win
+    const decoyImagesPool = [
+        'assets/images/raks 2.png',
+        'assets/images/RAKS SAD.png',
+        'assets/images/raksie sad.png',
+        'assets/images/raksie seryos.png',
+        'assets/images/raksie topak.png'
+    ];
+
+    // Each tier has exactly ONE possible winning icon, and its own lose-odds threshold
+    let winImage, winType, loseThreshold;
     if (tier === 1) {
-        if (roll < 50) type = 'lose';               
-        else if (roll < 80) type = 'win-raks';       
-        else if (roll < 95) type = 'win-raksie';     
-        else type = 'win-rakxiii';                   
+        winImage = 'assets/images/RAKS.png';
+        winType = 'win-raks';
+        loseThreshold = 65; // 50% lose / 50% win
+    } else if (tier === 2) {
+        winImage = 'assets/images/RAKSIE.png';
+        winType = 'win-raksie';
+        loseThreshold = 45; // 35% lose / 65% win
+    } else {
+        winImage = 'assets/images/RAKXIII.png';
+        winType = 'win-rakxiii';
+        loseThreshold = 25; // 25% lose / 75% win
     }
 
-    else if (tier === 2) {
-        if (roll < 35) type = 'lose';               
-        else if (roll < 70) type = 'win-raks';       
-        else if (roll < 90) type = 'win-raksie';     
-        else type = 'win-rakxiii';                   
-    }
+    const type = (roll < loseThreshold) ? 'lose' : winType;
 
-    else {
-        if (roll < 25) type = 'lose';               
-        else if (roll < 60) type = 'win-raks';       
-        else if (roll < 85) type = 'win-raksie';     
-        else type = 'win-rakxiii';                   
-    }
+    // Filler pool for this tier = ONLY this tier's winning icon + decoys (other tiers' icons never appear)
+    const fillerPool = [winImage].concat(decoyImagesPool);
 
     let validPatternCombination = false;
 
     while (!validPatternCombination) {
         spotImages = [];
-        let counts = { 'raks': 0, 'raksie': 0, 'rakxiii': 0 };
+        let winCount = 0;
+
         if (type !== 'lose') {
-            // Step 1: Injected base targets
-            if (type === 'win-raks') {
-                spotImages = ['assets/images/RAKS.png', 'assets/images/RAKS.png', 'assets/images/RAKS.png'];
-                counts['raks'] = 3;
-            } else if (type === 'win-raksie') {
-                spotImages = ['assets/images/RAKSIE.png', 'assets/images/RAKSIE.png', 'assets/images/RAKSIE.png'];
-                counts['raksie'] = 3;
-            } else if (type === 'win-rakxiii') {
-                spotImages = ['assets/images/RAKXIII.png', 'assets/images/RAKXIII.png', 'assets/images/RAKXIII.png'];
-                counts['rakxiii'] = 3;
-            }
+            // Step 1: Guaranteed 3-of-a-kind for the win
+            spotImages = [winImage, winImage, winImage];
+            winCount = 3;
 
-            // Step 2: Randomly populate remaining slots
+            // Step 2: Randomly populate remaining slots (this tier's win icon + decoys)
             for (let j = 0; j < 3; j++) {
-                let randImg = imagesPool[Math.floor(Math.random() * 3)];
+                let randImg = fillerPool[Math.floor(Math.random() * fillerPool.length)];
                 spotImages.push(randImg);
-                if (randImg.includes('RAKS.png')) counts['raks']++;
-                if (randImg.includes('RAKSIE.png')) counts['raksie']++;
-                if (randImg.includes('RAKXIII.png')) counts['rakxiii']++;
+                if (randImg === winImage) winCount++;
             }
 
-            // Step 3: STRICT SECURITY FILTER - Enforces EXACTLY 3 items for winners and strictly LESS THAN 3 for the rest
-            if (type === 'win-raks' && counts['raks'] === 3 && counts['raksie'] < 3 && counts['rakxiii'] < 3) {
-                validPatternCombination = true;
-            } else if (type === 'win-raksie' && counts['raksie'] === 3 && counts['raks'] < 3 && counts['rakxiii'] < 3) {
-                validPatternCombination = true;
-            } else if (type === 'win-rakxiii' && counts['rakxiii'] === 3 && counts['raks'] < 3 && counts['raksie'] < 3) {
-                validPatternCombination = true;
-            }
-        } 
-        else {
-            // Generate clean complete lose structures (no icon has 3 or more)
+            // Any extra copies of winImage don't break the win, so this is always valid
+            validPatternCombination = true;
+        } else {
+            // Generate a losing card: fill all 6 slots, but the win icon must NOT reach 3
             for (let j = 0; j < 6; j++) {
-                let randImg = imagesPool[Math.floor(Math.random() * 3)];
+                let randImg = fillerPool[Math.floor(Math.random() * fillerPool.length)];
                 spotImages.push(randImg);
-                if (randImg.includes('RAKS.png')) counts['raks']++;
-                if (randImg.includes('RAKSIE.png')) counts['raksie']++;
-                if (randImg.includes('RAKXIII.png')) counts['rakxiii']++;
+                if (randImg === winImage) winCount++;
             }
-            if (counts['raks'] < 3 && counts['raksie'] < 3 && counts['rakxiii'] < 3) {
+            if (winCount < 3) {
                 validPatternCombination = true;
             }
         }
@@ -176,6 +204,8 @@ function rollCardPatternOutcome(tier) {
 // --- Open & Flip Landscape Card ---
 function openCardModal(index) {
     playSound('click');
+    const tierInfoBox = document.getElementById('tier-info-box');
+    if (tierInfoBox) tierInfoBox.style.display = 'none';
     activeCardIndex = index;
     scratchedSpotsCount = 0;
     isEvaluatingResult = false;
@@ -223,16 +253,16 @@ function evaluateAndPromptResult() {
             resultDescription.innerText = "You found 3 Smiling RAKS! Reward: One (1) Extra Life added to your pool.";
         } else if (cardData.type === 'win-raksie') {
             resultTitle.innerText = "RAKSIE WIN!";
-            resultDescription.innerText = "You found 3 Smiling RAKSIE! Reward: An official Musikalista Sticker Pack!";
+            resultDescription.innerText = "You found 3 Smiling RAKSIE! Reward: You are granted One (1) Extra Life and an official Musikalista Sticker Pack!";
         } else if (cardData.type === 'win-rakxiii') {
             resultTitle.innerText = "RAKXIII WIN!";
-            resultDescription.innerText = "Ultimate Prize! Reward: Musikalista Sticker Pack + Custom Merch Pin!";
+            resultDescription.innerText = "Ultimate Prize! Reward: You are granted One (1) Extra Life and an official Musikalista Sticker Pack + Custom Merch Pin!";
         }
         playSound('win');
     } else {
         resultBox.classList.add('defeat-style-box');
         resultTitle.innerText = "NO MATCH";
-        resultDescription.innerText = "Better luck next time! Thank you for Playing!";
+        resultDescription.innerText = "Better Luck Next Time! Thank you for playing!";
         if (actionBtnSurface) actionBtnSurface.innerText = "MAIN MENU";
         playSound('lose');
     }
@@ -264,6 +294,8 @@ function returnToMainMenu() {
     tierSelectPanel.classList.add('hidden');
     gameScreen.classList.add('hidden');
     switchPanels(null, mainMenu);
+    const infoBox = document.getElementById('tier-info-box');
+    if (infoBox) infoBox.style.display = 'none';
 }
 
 function switchPanels(outgoing, incoming) {

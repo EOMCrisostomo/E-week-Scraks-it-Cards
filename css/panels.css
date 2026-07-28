@@ -208,3 +208,119 @@
     height: calc(100vh - 140px);
     padding-bottom: 10px;
 }
+
+/* --- Tier Odds & Pricing Info Box (Tier Select Screen) --- */
+#tier-info-box {
+    position: fixed;
+    box-sizing: border-box;
+    z-index: 1000;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    width: clamp(200px, 18vw, 260px);
+    padding: clamp(14px, 1.2vw, 20px) clamp(16px, 1.4vw, 22px);
+    background: linear-gradient(135deg, rgba(26, 11, 46, 0.9), rgba(5, 4, 10, 0.9));
+    border: 3px solid var(--neon-cyan);
+    border-radius: 20px;
+    color: var(--light-color);
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
+    font-size: clamp(12px, 1vw, 15px);
+}
+
+#tier-info-title {
+    font-family: 'Bungee', cursive;
+    color: var(--neon-yellow);
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--neon-orange), 0 0 15px var(--neon-pink);
+    margin-bottom: 14px;
+    font-size: 1.15em;
+}
+
+#tier-info-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tier-info-item {
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.25);
+    font-family: 'Righteous', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.tier-info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tier-info-name {
+    font-weight: bold;
+    color: var(--light-color);
+    margin-bottom: 2px;
+}
+
+.tier-info-reward {
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+.tier-info-item.active-tier .tier-info-name {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 8px var(--neon-orange);
+}
+
+/* Tablet: dock along the bottom, centered, tiers laid out in a row */
+@media (max-width: 900px) {
+    #tier-info-box {
+        top: auto;
+        right: auto;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(92vw, 480px);
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+    #tier-info-tiers {
+        flex-direction: row;
+    }
+
+    .tier-info-item {
+        flex: 1;
+        min-width: 0;
+        border-bottom: none;
+        border-right: 1px solid rgba(0, 243, 255, 0.25);
+        padding-right: 8px;
+        padding-bottom: 0;
+    }
+
+    .tier-info-item:last-child {
+        border-right: none;
+        padding-right: 0;
+    }
+}
+
+/* Phone: full-width bottom sheet, trimmed content, safe-area aware */
+@media (max-width: 480px) {
+    #tier-info-box {
+        width: 100%;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 20px 20px 0 0;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        font-size: 11px;
+    }
+
+    #tier-info-title {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .tier-info-reward {
+        display: none;
+    }
+}

@@ -26,6 +26,7 @@ const actionBtn = document.getElementById('action-btn');
 const upgradeBtn = document.getElementById('upgrade-btn');
 const upgradeBtnText = document.getElementById('upgrade-btn-text');
 const cardGrid = document.getElementById('card-grid');
+const gameLogo = document.querySelector('.menu-left-logo');
 
 // --- Navigation & Action Event Listeners ---
 mainMenu.addEventListener('click', () => {
@@ -56,6 +57,10 @@ function showTierSelect() {
     tierSelectPanel.classList.remove('hidden');
     updateTierSelectUI();
     renderTierInfoBox();
+    const infoBox = document.getElementById('tier-info-box');
+    if (infoBox) infoBox.classList.remove('show');
+    oddsButton.classList.remove('hidden');
+    if (gameLogo) gameLogo.classList.remove('hidden');
 }
 
 // --- Refresh Tier-Select Panel Display ---
@@ -89,9 +94,6 @@ function renderTierInfoBox() {
         document.body.appendChild(infoBox);
     }
 
-    // Hide it whenever the tier-select panel itself is hidden
-    infoBox.style.display = tierSelectPanel.classList.contains('hidden') ? 'none' : 'block';
-
     infoBox.innerHTML = `
         <div id="tier-info-title">TIER ODDS</div>
         <div id="tier-info-tiers">
@@ -113,6 +115,10 @@ function startGameLoop() {
     cardGrid.classList.remove('hidden');
     cardGrid.innerHTML = "";
     cardDataStore = [];
+    const infoBox = document.getElementById('tier-info-box');
+    if (infoBox) infoBox.classList.remove('show');
+    oddsButton.classList.remove('hidden');
+    if (gameLogo) gameLogo.classList.add('hidden');
     // Build 9 Interactive Blank Landscape Cards
     for (let i = 0; i < 9; i++) {
         const rolledOutcome = rollCardPatternOutcome(currentLevelTier);
@@ -208,7 +214,8 @@ function rollCardPatternOutcome(tier) {
 function openCardModal(index) {
     playSound('click');
     const tierInfoBox = document.getElementById('tier-info-box');
-    if (tierInfoBox) tierInfoBox.style.display = 'none';
+    if (tierInfoBox) tierInfoBox.classList.remove('show');
+    oddsButton.classList.add('hidden');
     activeCardIndex = index;
     scratchedSpotsCount = 0;
     isEvaluatingResult = false;
@@ -298,7 +305,8 @@ function returnToMainMenu() {
     gameScreen.classList.add('hidden');
     switchPanels(null, mainMenu);
     const infoBox = document.getElementById('tier-info-box');
-    if (infoBox) infoBox.style.display = 'none';
+    if (infoBox) infoBox.classList.remove('show');
+    oddsButton.classList.add('hidden');
 }
 
 function switchPanels(outgoing, incoming) {
@@ -319,10 +327,6 @@ oddsButton.addEventListener("click", () => {
 
     if (!infoBox) return;
 
-    if (window.innerWidth <= 768) {
-
-        infoBox.classList.toggle("show");
-
-    }
+    infoBox.classList.toggle("show");
 
 });

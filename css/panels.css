@@ -242,6 +242,16 @@
     color: var(--light-color);
     box-shadow: 0 0 25px rgba(0, 243, 255, 0.4);
     font-size: clamp(12px, 1vw, 15px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+#tier-info-box.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 #tier-info-title {
@@ -306,21 +316,11 @@
 
         overflow:auto;
 
-        opacity:0;
-
-        visibility:hidden;
-
-        transition:.3s;
-
         z-index:1200;
 
     }
 
     #tier-info-box.show{
-
-        opacity:1;
-
-        visibility:visible;
 
         transform:translateX(-50%) translateY(0);
 
@@ -393,22 +393,6 @@
 
 /* Portrait Tablet */
 @media (max-width:768px){
-
-    .menu-left-logo{
-
-        position:relative;
-
-        top:auto;
-        left:auto;
-
-        transform:none;
-
-        width:150px;
-
-        margin:0 auto 25px;
-
-        display:block;
-    }
 
     .menu-centered-content{
 

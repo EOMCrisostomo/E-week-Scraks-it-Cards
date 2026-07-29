@@ -705,22 +705,16 @@ canvas.scratch-canvas {
 
 }
 .odds-toggle {
-    display: none;
-}
-
-@media (max-width: 768px) {
-    .odds-toggle {
-        display: flex;
-        position: fixed;
-        bottom: 18px;
-        right: 18px;
-        z-index: 1300;
-        padding: 12px 18px;
-        border: none;
-        border-radius: 30px;
-        background: linear-gradient(135deg,#00f3ff,#ff007f);
-        color: white;
-        font-family: 'Righteous', sans-serif;
-        cursor: pointer;
-    }
+    display: flex;
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 1300;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#00f3ff,#ff007f);
+    color: white;
+    font-family: 'Righteous', sans-serif;
+    cursor: pointer;
 }
